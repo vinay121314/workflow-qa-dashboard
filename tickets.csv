@@ -1,0 +1,12 @@
+ticket_id,owner,status,evidence_ref
+QA-101,Mira,Complete,EV-101
+QA-102,,In progress,
+QA-103,Dev,Complete,
+QA-104,Jay,Queued,
+QA-104,Jay,Queued,
+QA-105,Anu,Complete,EV-999
+QA-106,Dev,Complete,EV-106
+QA-107,Anu,Complete,EV-101
+QA-108,Jay,Waiting,
+,Jay,Queued,
+QA-109,Mira,In progress,
