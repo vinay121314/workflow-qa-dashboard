@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workflow QA Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#172b42;font:1rem/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:clamp(1rem,4vw,3rem)}
+header{padding:clamp(1rem,4vw,2.7rem);background:#102e48;color:white;border-radius:1rem}
+header p{margin:.35rem 0}.eyebrow{font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;color:#a6e5d4}
+h1{font-size:clamp(1.9rem,5vw,3rem);margin:.25rem 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem;margin:1rem 0}
+.card,.panel{border:1px solid #d3dee9;background:white;border-radius:.75rem;padding:1rem}
+.card strong{font-size:2rem;display:block}.panel h2{margin:0 0 .5rem}select{font:inherit;padding:.35rem;margin:.4rem}
+.scroll{overflow:auto;margin-top:.65rem}table{border-collapse:collapse;width:100%;min-width:700px}
+th,td{padding:.65rem .5rem;border-bottom:1px solid #e1e9f1;text-align:left}th{background:#eaf1f7}
+.flag{color:#813c10;font-weight:600}.pass{color:#245a50}caption{text-align:left;margin-bottom:.5rem}
+</style>
+</head>
+<body><main>
+<header><p class="eyebrow">Portfolio demo · Synthetic data</p><h1>Workflow QA Dashboard</h1><p>Can each ticket’s status be trusted? Find exceptions and trace them to the original CSV line.</p></header>
+<section class="cards" aria-label="Quality metrics">
+<div class="card"><strong>11</strong>Ticket rows scanned</div>
+<div class="card"><strong>9</strong>Ticket rows flagged</div>
+<div class="card"><strong>1</strong>Verified completions</div>
+</section>
+<section class="panel"><h2>Ticket review</h2>
+<label for="filter">Show</label><select id="filter"><option value="all">All rows</option><option value="flag">Findings only</option><option value="pass">No findings</option></select>
+<span id="result" aria-live="polite"></span>
+<div class="scroll" tabindex="0" role="region" aria-label="Ticket review table">
+<table><caption>One row per finding, or one row if there are no findings. Source line refers to tickets.csv.</caption>
+<thead><tr><th>Source line</th><th>Ticket</th><th>Owner</th><th>Status</th><th>Evidence</th><th>Finding</th></tr></thead>
+<tbody><tr data-state="pass"><td>2</td><td>QA-101</td><td>Mira</td><td>Complete</td><td>EV-101</td><td class="pass">No finding</td></tr>
+<tr data-state="flag"><td>3</td><td>QA-102</td><td>—</td><td>In progress</td><td>—</td><td class="flag">Missing owner</td></tr>
+<tr data-state="flag"><td>4</td><td>QA-103</td><td>Dev</td><td>Complete</td><td>—</td><td class="flag">Missing evidence reference</td></tr>
+<tr data-state="flag"><td>5</td><td>QA-104</td><td>Jay</td><td>Queued</td><td>—</td><td class="flag">Duplicate ticket ID</td></tr>
+<tr data-state="flag"><td>6</td><td>QA-104</td><td>Jay</td><td>Queued</td><td>—</td><td class="flag">Duplicate ticket ID</td></tr>
+<tr data-state="flag"><td>7</td><td>QA-105</td><td>Anu</td><td>Complete</td><td>EV-999</td><td class="flag">Evidence record not found</td></tr>
+<tr data-state="flag"><td>8</td><td>QA-106</td><td>Dev</td><td>Complete</td><td>EV-106</td><td class="flag">Evidence did not pass</td></tr>
+<tr data-state="flag"><td>9</td><td>QA-107</td><td>Anu</td><td>Complete</td><td>EV-101</td><td class="flag">Evidence belongs to a different ticket</td></tr>
+<tr data-state="flag"><td>10</td><td>QA-108</td><td>Jay</td><td>Waiting</td><td>—</td><td class="flag">Unrecognized status</td></tr>
+<tr data-state="flag"><td>11</td><td>—</td><td>Jay</td><td>Queued</td><td>—</td><td class="flag">Missing ticket ID</td></tr>
+<tr data-state="pass"><td>12</td><td>QA-109</td><td>Mira</td><td>In progress</td><td>—</td><td class="pass">No finding</td></tr></tbody></table></div></section>
+</main><script>
+const filter = document.querySelector('#filter');
+const rows = [...document.querySelectorAll('tbody tr')];
+function refresh() {
+  let visible = 0;
+  for (const row of rows) {
+    row.hidden = filter.value !== 'all' && row.dataset.state !== filter.value;
+    if (!row.hidden) visible++;
+  }
+  document.querySelector('#result').textContent = visible + ' entries shown';
+}
+filter.addEventListener('change', refresh);
+refresh();
+</script></body></html>
